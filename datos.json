@@ -1,0 +1,998 @@
+{
+  "version": "1.2",
+  "actualizado": "2026-12-06",
+  "descripcion": "Contenido de la herramienta de autoevaluación de la gestión de TI para centros educativos (COBIT, ITIL 4, ISO/IEC 27001:2022).",
+  "escala": [
+    {
+      "letra": "F",
+      "nombre": "Completamente alcanzado",
+      "min": 85,
+      "rango": "85 a 100 %"
+    },
+    {
+      "letra": "L",
+      "nombre": "Ampliamente alcanzado",
+      "min": 50,
+      "rango": "50 a 85 %"
+    },
+    {
+      "letra": "P",
+      "nombre": "Parcialmente alcanzado",
+      "min": 15,
+      "rango": "15 a 30 %"
+    },
+    {
+      "letra": "N",
+      "nombre": "No alcanzado",
+      "min": 0,
+      "rango": "0 a 15 %"
+    }
+  ],
+  "valores": [
+    {
+      "valor": "N",
+      "porcentaje": 7.5
+    },
+    {
+      "valor": "P",
+      "porcentaje": 22.5
+    },
+    {
+      "valor": "L",
+      "porcentaje": 67.5
+    },
+    {
+      "valor": "F",
+      "porcentaje": 92.5
+    },
+    {
+      "valor": "X",
+      "porcentaje": 7.5
+    }
+  ],
+  "noSe": {
+    "valor": "X",
+    "texto": "No sé"
+  },
+  "tiposRespuesta": {
+    "frecuencia": {
+      "descripcion": "Para actividades que se realizan: indica con qué regularidad se hacen.",
+      "opciones": [
+        {
+          "valor": "N",
+          "texto": "Nunca"
+        },
+        {
+          "valor": "P",
+          "texto": "A veces o de manera informal"
+        },
+        {
+          "valor": "L",
+          "texto": "Casi siempre, con algunas fallas"
+        },
+        {
+          "valor": "F",
+          "texto": "Siempre, de forma sistemática"
+        }
+      ]
+    },
+    "existencia": {
+      "descripcion": "Para documentos, listas o planes: indica si existen y qué tan completos están.",
+      "opciones": [
+        {
+          "valor": "N",
+          "texto": "No existe"
+        },
+        {
+          "valor": "P",
+          "texto": "Existe, pero está incompleto o desactualizado"
+        },
+        {
+          "valor": "L",
+          "texto": "Existe y está casi completo, con algunos vacíos"
+        },
+        {
+          "valor": "F",
+          "texto": "Existe, está completo y actualizado"
+        }
+      ]
+    },
+    "cobertura": {
+      "descripcion": "Para medidas que deben aplicarse a varios equipos, personas o casos: indica a cuántos se aplican.",
+      "opciones": [
+        {
+          "valor": "N",
+          "texto": "En ningún caso"
+        },
+        {
+          "valor": "P",
+          "texto": "En algunos casos"
+        },
+        {
+          "valor": "L",
+          "texto": "En la mayoría de los casos"
+        },
+        {
+          "valor": "F",
+          "texto": "En todos los casos"
+        }
+      ]
+    },
+    "grado": {
+      "descripcion": "Para condiciones que se cumplen en mayor o menor medida.",
+      "opciones": [
+        {
+          "valor": "N",
+          "texto": "No"
+        },
+        {
+          "valor": "P",
+          "texto": "Solo en parte"
+        },
+        {
+          "valor": "L",
+          "texto": "En su mayor parte, con algunas debilidades"
+        },
+        {
+          "valor": "F",
+          "texto": "Completamente"
+        }
+      ]
+    }
+  },
+  "explicacionCalificacion": {
+    "N": "Hay muy poca o ninguna evidencia de que el proceso logre su propósito. Las actividades no se realizan o se realizan solo de forma aislada.",
+    "P": "Hay alguna evidencia de que el proceso se realiza, pero de forma informal o incompleta. Los resultados dependen de las personas y pueden ser impredecibles.",
+    "L": "El proceso se realiza de forma sistemática y logra en buena medida su propósito, aunque todavía tiene algunas debilidades.",
+    "F": "El proceso se realiza de forma completa y sistemática, sin debilidades significativas."
+  },
+  "explicacionNivel": {
+    "0": {
+      "nombre": "Proceso incompleto",
+      "texto": "El proceso no está implementado o no alcanza su propósito.",
+      "siguiente": "Para llegar al nivel 1, las prácticas del proceso deben estar al menos ampliamente alcanzadas (L). Empiece por las recomendaciones de las prácticas más débiles.",
+      "valoracion": "Insuficiente",
+      "tono": "rojo",
+      "paraEscuela": "El proceso no cumple su propósito y deja riesgos sin atender. Debe ser una prioridad de mejora."
+    },
+    "1": {
+      "nombre": "Proceso ejecutado",
+      "texto": "El proceso alcanza su propósito.",
+      "siguiente": "Para llegar al nivel 2, el proceso debe estar completamente alcanzado (F) y además gestionarse: con objetivos, responsables, planificación, seguimiento y control de sus documentos y registros.",
+      "valoracion": "Mínimo aceptable",
+      "tono": "naranja",
+      "paraEscuela": "El proceso se cumple, pero depende de las personas y puede fallar si alguien falta. Es aceptable en procesos de menor importancia, pero no en los críticos, como la seguridad, los respaldos y el soporte técnico."
+    },
+    "2": {
+      "nombre": "Proceso gestionado",
+      "texto": "El proceso se planifica, se le da seguimiento y se ajusta, y sus documentos y registros se controlan.",
+      "siguiente": "Para llegar al nivel 3, el proceso debe seguir un procedimiento estándar, escrito y aprobado, que se aplique igual en toda la escuela.",
+      "valoracion": "Satisfactorio",
+      "tono": "verde",
+      "paraEscuela": "Es la meta recomendada para un centro educativo: el proceso tiene responsables, se planifica, se le da seguimiento y deja registros."
+    },
+    "3": {
+      "nombre": "Proceso establecido",
+      "texto": "El proceso sigue un procedimiento estándar, definido y aplicado en toda la organización.",
+      "siguiente": "Para llegar al nivel 4, el proceso debe medirse con metas numéricas y controlarse para que sus resultados se mantengan dentro de límites definidos.",
+      "valoracion": "Muy satisfactorio",
+      "tono": "azul",
+      "paraEscuela": "El proceso sigue un procedimiento estándar en toda la escuela. Es deseable en los procesos críticos, sobre todo en centros con mucho personal o varias sedes."
+    },
+    "4": {
+      "nombre": "Proceso predecible",
+      "texto": "El proceso se mide y se controla para que sus resultados se mantengan dentro de límites definidos.",
+      "siguiente": "Para llegar al nivel 5, el proceso debe mejorarse de forma continua y controlada, comprobando con mediciones el efecto de cada mejora.",
+      "valoracion": "Más de lo necesario",
+      "tono": "morado",
+      "paraEscuela": "Requiere metas numéricas y mediciones continuas. Es poco común en un centro educativo y en general no justifica el esfuerzo que requiere."
+    },
+    "5": {
+      "nombre": "Proceso optimizado",
+      "texto": "El proceso se mejora de forma continua para cumplir las metas actuales y futuras.",
+      "siguiente": "Es el nivel más alto. Mantenga la mejora continua y revise periódicamente que el proceso siga cumpliendo sus metas.",
+      "valoracion": "Excepcional",
+      "tono": "morado",
+      "paraEscuela": "La mejora continua y controlada es propia de organizaciones grandes. No se espera en un centro educativo."
+    }
+  },
+  "notaValoracion": "Para un centro educativo se recomienda alcanzar al menos el nivel 2 en todos los procesos y el nivel 3 en los procesos críticos: seguridad, respaldos y continuidad, y soporte técnico.",
+  "niveles": [
+    {
+      "nivel": 2,
+      "nombre": "Proceso gestionado",
+      "atributos": [
+        {
+          "id": "PA 2.1",
+          "nombre": "Gestión del rendimiento",
+          "preguntas": [
+            {
+              "id": "PA2.1.1",
+              "texto": "¿Están definidos los objetivos de este proceso (qué debe lograr y en qué plazo)?",
+              "tipo": "grado",
+              "recomendacion": "Defina por escrito qué debe lograr el proceso y en qué plazos."
+            },
+            {
+              "id": "PA2.1.2",
+              "texto": "¿Las actividades del proceso se planifican y se les da seguimiento para ajustarlas cuando no se cumplen?",
+              "tipo": "frecuencia",
+              "recomendacion": "Haga un calendario de las actividades del proceso y revise cada mes si se cumplen."
+            },
+            {
+              "id": "PA2.1.3",
+              "texto": "¿Están definidos los responsables del proceso y tienen el tiempo y los recursos necesarios?",
+              "tipo": "grado",
+              "recomendacion": "Asigne un responsable al proceso y asegúrese de que tenga el tiempo y los recursos para realizarlo."
+            }
+          ]
+        },
+        {
+          "id": "PA 2.2",
+          "nombre": "Gestión de los productos de trabajo",
+          "preguntas": [
+            {
+              "id": "PA2.2.1",
+              "texto": "¿Está definido qué documentos y registros produce el proceso (registros, inventarios, informes) y qué deben contener?",
+              "tipo": "grado",
+              "recomendacion": "Defina qué documentos y registros produce el proceso y qué información debe tener cada uno."
+            },
+            {
+              "id": "PA2.2.2",
+              "texto": "¿Esos documentos y registros se guardan en un lugar definido, se mantienen actualizados y se revisan?",
+              "tipo": "frecuencia",
+              "recomendacion": "Guarde los documentos y registros del proceso en un lugar definido y revíselos periódicamente."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nivel": 3,
+      "nombre": "Proceso establecido",
+      "atributos": [
+        {
+          "id": "PA 3.1",
+          "nombre": "Definición del proceso",
+          "preguntas": [
+            {
+              "id": "PA3.1.1",
+              "texto": "¿Existe un procedimiento estándar escrito para este proceso, aprobado por la Dirección?",
+              "tipo": "existencia",
+              "recomendacion": "Escriba un procedimiento estándar para el proceso y pida su aprobación a la Dirección."
+            },
+            {
+              "id": "PA3.1.2",
+              "texto": "¿El procedimiento define el orden de las actividades, los roles y los conocimientos necesarios?",
+              "tipo": "grado",
+              "recomendacion": "Complete el procedimiento con el orden de las actividades, quién hace cada una y qué conocimientos se necesitan."
+            },
+            {
+              "id": "PA3.1.3",
+              "texto": "¿Están definidos indicadores para saber si el procedimiento funciona?",
+              "tipo": "grado",
+              "recomendacion": "Defina uno o dos indicadores sencillos para saber si el procedimiento funciona."
+            }
+          ]
+        },
+        {
+          "id": "PA 3.2",
+          "nombre": "Despliegue del proceso",
+          "preguntas": [
+            {
+              "id": "PA3.2.1",
+              "texto": "¿El procedimiento se aplica de la misma forma en toda la escuela (laboratorio, Dirección y docentes)?",
+              "tipo": "grado",
+              "recomendacion": "Asegúrese de que todas las áreas apliquen el mismo procedimiento."
+            },
+            {
+              "id": "PA3.2.2",
+              "texto": "¿Las personas que participan conocen el procedimiento y fueron capacitadas en él?",
+              "tipo": "grado",
+              "recomendacion": "Capacite en el procedimiento a todas las personas que participan en el proceso."
+            },
+            {
+              "id": "PA3.2.3",
+              "texto": "¿Se recopilan datos de cómo funciona el procedimiento en la práctica?",
+              "tipo": "frecuencia",
+              "recomendacion": "Registre datos de cómo funciona el procedimiento para poder evaluarlo y mejorarlo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nivel": 4,
+      "nombre": "Proceso predecible",
+      "atributos": [
+        {
+          "id": "PA 4.1",
+          "nombre": "Gestión del proceso",
+          "preguntas": [
+            {
+              "id": "PA4.1.1",
+              "texto": "¿Están definidas metas numéricas para este proceso (por ejemplo, resolver el 90 % de las fallas en un día)?",
+              "tipo": "grado",
+              "recomendacion": "Defina metas numéricas para el proceso a partir de sus indicadores."
+            },
+            {
+              "id": "PA4.1.2",
+              "texto": "¿Se miden periódicamente los resultados del proceso y se comparan con esas metas?",
+              "tipo": "frecuencia",
+              "recomendacion": "Mida los indicadores cada mes y compárelos con las metas."
+            }
+          ]
+        },
+        {
+          "id": "PA 4.2",
+          "nombre": "Control del proceso",
+          "preguntas": [
+            {
+              "id": "PA4.2.1",
+              "texto": "¿Se analizan las mediciones para detectar cuándo el proceso se sale de los límites esperados?",
+              "tipo": "frecuencia",
+              "recomendacion": "Defina límites aceptables para cada indicador y revise cuándo se salen de ellos."
+            },
+            {
+              "id": "PA4.2.2",
+              "texto": "¿Se toman acciones correctivas cuando las mediciones se salen de lo esperado?",
+              "tipo": "frecuencia",
+              "recomendacion": "Cuando un indicador se salga de sus límites, identifique la causa y tome una acción correctiva."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nivel": 5,
+      "nombre": "Proceso optimizado",
+      "atributos": [
+        {
+          "id": "PA 5.1",
+          "nombre": "Innovación del proceso",
+          "preguntas": [
+            {
+              "id": "PA5.1.1",
+              "texto": "¿Se identifican oportunidades de mejora a partir de las mediciones, de nuevas tecnologías o de buenas prácticas de otras instituciones?",
+              "tipo": "frecuencia",
+              "recomendacion": "Revise cada año las mediciones, las nuevas tecnologías y las prácticas de otras instituciones para identificar mejoras."
+            },
+            {
+              "id": "PA5.1.2",
+              "texto": "¿Existe un plan para implementar esas mejoras, con objetivos y responsables?",
+              "tipo": "existencia",
+              "recomendacion": "Prepare un plan de mejoras con objetivos, responsables y plazos."
+            }
+          ]
+        },
+        {
+          "id": "PA 5.2",
+          "nombre": "Optimización del proceso",
+          "preguntas": [
+            {
+              "id": "PA5.2.1",
+              "texto": "¿Las mejoras se implementan de forma controlada, por ejemplo probándolas primero en una parte de la escuela?",
+              "tipo": "frecuencia",
+              "recomendacion": "Pruebe cada mejora en una parte de la escuela antes de aplicarla en toda."
+            },
+            {
+              "id": "PA5.2.2",
+              "texto": "¿Se comprueba con las mediciones que cada mejora cumplió su objetivo?",
+              "tipo": "frecuencia",
+              "recomendacion": "Compare las mediciones antes y después de cada mejora para comprobar su efecto."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "procesos": [
+    {
+      "id": "APO01",
+      "nombre": "Gestionar el Marco de Gestión de TI",
+      "tema": "Organización y políticas",
+      "descripcion": "Evalúa si la escuela tiene una estructura clara para la tecnología, con funciones definidas y políticas que se conocen y se cumplen.",
+      "preguntas": [
+        {
+          "id": "APO01.01",
+          "practica": "APO01.01 Definir la estructura organizativa",
+          "texto": "¿Existe un organigrama que muestre quién se encarga de la tecnología y a quién reporta?",
+          "tipo": "existencia",
+          "itil": "Gobierno del sistema de valor del servicio",
+          "iso": "5.2",
+          "recomendacion": "Actualice el organigrama para que incluya el cargo encargado de la tecnología y su línea de reporte real."
+        },
+        {
+          "id": "APO01.02",
+          "practica": "APO01.02 Establecer roles y responsabilidades",
+          "texto": "¿Las funciones de las personas que manejan la tecnología están escritas y esas personas las conocen?",
+          "tipo": "grado",
+          "itil": "Gestión de la fuerza laboral y del talento",
+          "iso": "5.2",
+          "recomendacion": "Escriba las funciones de tecnología de cada puesto en el manual de funciones y entregue una copia a cada persona."
+        },
+        {
+          "id": "APO01.03",
+          "practica": "APO01.03 Mantener los catalizadores del sistema de gestión",
+          "texto": "¿Existe un conjunto de políticas de tecnología aprobadas que cubra el uso de equipos, las contraseñas, los respaldos, las compras y la privacidad?",
+          "tipo": "existencia",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "5.1",
+          "recomendacion": "Apruebe políticas básicas de uso de equipos, contraseñas, respaldos, compras y privacidad, y revíselas una vez al año."
+        },
+        {
+          "id": "APO01.04",
+          "practica": "APO01.04 Comunicar los objetivos y la dirección de la gestión",
+          "texto": "¿Los docentes y el personal conocen las políticas y decisiones de tecnología que les afectan?",
+          "tipo": "grado",
+          "itil": "Gestión de relaciones",
+          "iso": "5.1, 6.3",
+          "recomendacion": "Entregue las políticas al personal, explíquelas en una reunión y pida que firmen que las recibieron."
+        },
+        {
+          "id": "APO01.08",
+          "practica": "APO01.08 Mantener el cumplimiento de las políticas y procedimientos",
+          "texto": "¿Se revisa si las políticas se cumplen en la práctica (por ejemplo, si las computadoras realmente tienen contraseña)?",
+          "tipo": "frecuencia",
+          "itil": "Mejora continua",
+          "iso": "5.36",
+          "recomendacion": "Revise cada trimestre si las políticas se cumplen en los equipos y redes, y corrija lo que no se cumpla."
+        }
+      ]
+    },
+    {
+      "id": "APO07",
+      "nombre": "Gestionar los Recursos Humanos",
+      "tema": "Personal de TI",
+      "descripcion": "Evalúa si la escuela tiene suficiente personal para la tecnología, si está capacitado y si la operación no depende de una sola persona.",
+      "preguntas": [
+        {
+          "id": "APO07.01",
+          "practica": "APO07.01 Mantener una dotación de personal suficiente y adecuada",
+          "texto": "¿El tiempo y el personal dedicados a la tecnología alcanzan para atender los equipos, las redes y las clases?",
+          "tipo": "grado",
+          "itil": "Gestión de la fuerza laboral y del talento",
+          "iso": "—",
+          "recomendacion": "Calcule cuántas horas a la semana requiere la tecnología y asigne el tiempo necesario, separado de las horas de clase."
+        },
+        {
+          "id": "APO07.02",
+          "practica": "APO07.02 Identificar al personal clave de TI",
+          "texto": "¿Hay una persona que pueda reemplazar al encargado de tecnología, con la documentación necesaria para hacerlo?",
+          "tipo": "grado",
+          "itil": "Gestión de la fuerza laboral y del talento",
+          "iso": "5.2",
+          "recomendacion": "Designe un suplente y documente las tareas, contraseñas de administración y contactos de soporte para que pueda asumirlas."
+        },
+        {
+          "id": "APO07.03",
+          "practica": "APO07.03 Mantener las habilidades y competencias del personal",
+          "texto": "¿El encargado de tecnología ha recibido la capacitación que necesita en soporte técnico, redes y seguridad?",
+          "tipo": "grado",
+          "itil": "Gestión de la fuerza laboral y del talento",
+          "iso": "6.3",
+          "recomendacion": "Capacite al encargado con cursos gratuitos en línea de soporte técnico, redes y seguridad básica."
+        },
+        {
+          "id": "APO07.05",
+          "practica": "APO07.05 Planificar y dar seguimiento al uso de los recursos humanos",
+          "texto": "¿Las tareas técnicas (actualizaciones, cuentas, redes, respaldos) tienen asignada una persona responsable?",
+          "tipo": "cobertura",
+          "itil": "Gestión de la fuerza laboral y del talento",
+          "iso": "5.2",
+          "recomendacion": "Haga una lista de las tareas técnicas y asigne un responsable a cada una."
+        }
+      ]
+    },
+    {
+      "id": "APO10",
+      "nombre": "Gestionar los Proveedores",
+      "tema": "Proveedores",
+      "descripcion": "Evalúa cómo se manejan los proveedores de servicios de tecnología: internet, sistemas, correo y soporte.",
+      "preguntas": [
+        {
+          "id": "APO10.01",
+          "practica": "APO10.01 Identificar y evaluar las relaciones y contratos con proveedores",
+          "texto": "¿Existe una lista de los proveedores de tecnología con sus contratos?",
+          "tipo": "existencia",
+          "itil": "Gestión de proveedores",
+          "iso": "5.19",
+          "recomendacion": "Haga una lista de los proveedores de tecnología con el servicio, el contrato, la fecha de vencimiento y el contacto."
+        },
+        {
+          "id": "APO10.03",
+          "practica": "APO10.03 Gestionar las relaciones y contratos con proveedores",
+          "texto": "Cuando hay un problema con un servicio, ¿se recurre al soporte del proveedor usando sus contactos?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de proveedores",
+          "iso": "5.20, 5.22",
+          "recomendacion": "Mantenga visibles los números de soporte de cada proveedor y registre cada vez que se les reporta una falla."
+        },
+        {
+          "id": "APO10.04",
+          "practica": "APO10.04 Gestionar el riesgo de los proveedores",
+          "texto": "¿Los servicios de los proveedores están protegidos con cláusulas de confidencialidad y con cuentas institucionales (no personales)?",
+          "tipo": "grado",
+          "itil": "Gestión de proveedores",
+          "iso": "5.19, 5.20",
+          "recomendacion": "Pida cláusulas de confidencialidad al renovar los contratos y use cuentas institucionales para correo y servicios en línea."
+        },
+        {
+          "id": "APO10.05",
+          "practica": "APO10.05 Supervisar el cumplimiento y el rendimiento de los proveedores",
+          "texto": "¿Se revisa si los proveedores cumplen lo acordado (velocidad, tiempos de reparación, configuración segura)?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de niveles de servicio",
+          "iso": "5.22",
+          "recomendacion": "Revise cada trimestre si el servicio de cada proveedor cumple lo acordado y reclame cuando no sea así."
+        }
+      ]
+    },
+    {
+      "id": "APO12",
+      "nombre": "Gestionar el Riesgo",
+      "tema": "Riesgos",
+      "descripcion": "Evalúa si la escuela identifica los riesgos de tecnología, los analiza y decide qué hacer con cada uno.",
+      "preguntas": [
+        {
+          "id": "APO12.01",
+          "practica": "APO12.01 Recopilar datos",
+          "texto": "¿Se registran los incidentes y fallas, de forma que se pueda saber qué riesgos han ocurrido?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de riesgos",
+          "iso": "5.24, 5.28",
+          "recomendacion": "Lleve un registro de incidentes y fallas para saber qué riesgos ya han ocurrido y con qué frecuencia."
+        },
+        {
+          "id": "APO12.03",
+          "practica": "APO12.03 Mantener un perfil de riesgo",
+          "texto": "¿Existe una lista de los riesgos de tecnología con su probabilidad e impacto?",
+          "tipo": "existencia",
+          "itil": "Gestión de riesgos",
+          "iso": "5.1",
+          "recomendacion": "Elabore una matriz con los principales riesgos (pérdida de información, virus, fuga de datos, robo) y califique su probabilidad e impacto."
+        },
+        {
+          "id": "APO12.06",
+          "practica": "APO12.06 Responder al riesgo",
+          "texto": "¿Existe un plan que indique qué medida se tomará para cada riesgo, quién la hará y cuándo?",
+          "tipo": "existencia",
+          "itil": "Gestión de riesgos",
+          "iso": "5.1",
+          "recomendacion": "Defina para cada riesgo si se mitiga, transfiere, acepta o evita, con un responsable y un plazo."
+        }
+      ]
+    },
+    {
+      "id": "APO13",
+      "nombre": "Gestionar la Seguridad",
+      "tema": "Seguridad (gestión)",
+      "descripcion": "Evalúa si la seguridad de la información se gestiona de forma organizada, con un responsable, un plan y revisiones periódicas.",
+      "preguntas": [
+        {
+          "id": "APO13.01",
+          "practica": "APO13.01 Establecer y mantener un sistema de gestión de seguridad de la información",
+          "texto": "¿La escuela tiene definidos un responsable de la seguridad de la información, una política de privacidad y qué información es sensible?",
+          "tipo": "grado",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "5.1, 5.12, 5.34",
+          "recomendacion": "Nombre un responsable de seguridad, apruebe una política de privacidad e identifique qué información es sensible (datos de alumnos, notas, salud)."
+        },
+        {
+          "id": "APO13.02",
+          "practica": "APO13.02 Definir y gestionar un plan de tratamiento del riesgo de la seguridad",
+          "texto": "¿Existe un plan con las medidas de seguridad que se aplicarán según los riesgos identificados?",
+          "tipo": "existencia",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "5.1",
+          "recomendacion": "Prepare un plan de seguridad que priorice las medidas sin costo: contraseñas, actualizaciones, respaldos y autorización para fotos."
+        },
+        {
+          "id": "APO13.03",
+          "practica": "APO13.03 Supervisar y revisar el sistema de gestión de seguridad",
+          "texto": "¿Se revisa si las medidas de seguridad funcionan y se capacita al personal en seguridad?",
+          "tipo": "frecuencia",
+          "itil": "Mejora continua",
+          "iso": "5.35, 6.3",
+          "recomendacion": "Revise la seguridad una vez al año y oriente al personal sobre contraseñas, correos sospechosos y manejo de datos de alumnos."
+        }
+      ]
+    },
+    {
+      "id": "BAI06",
+      "nombre": "Gestionar los Cambios",
+      "tema": "Cambios",
+      "descripcion": "Evalúa cómo se autorizan, se realizan y se registran los cambios en equipos y redes, como instalar programas o actualizaciones.",
+      "preguntas": [
+        {
+          "id": "BAI06.01",
+          "practica": "BAI06.01 Evaluar, priorizar y autorizar las peticiones de cambio",
+          "texto": "¿Está definido quién autoriza instalar programas, actualizaciones o cambiar la configuración de equipos y redes?",
+          "tipo": "grado",
+          "itil": "Habilitación de cambios",
+          "iso": "8.19, 8.32",
+          "recomendacion": "Defina quién autoriza y quién realiza los cambios, y prohíba que otras personas instalen programas."
+        },
+        {
+          "id": "BAI06.03",
+          "practica": "BAI06.03 Hacer seguimiento e informar de cambios de estado",
+          "texto": "¿Se da seguimiento a los cambios pendientes, como las actualizaciones por instalar?",
+          "tipo": "frecuencia",
+          "itil": "Habilitación de cambios",
+          "iso": "8.8, 8.32",
+          "recomendacion": "Revise cada mes si hay actualizaciones o cambios pendientes y complételos."
+        },
+        {
+          "id": "BAI06.04",
+          "practica": "BAI06.04 Cerrar y documentar los cambios",
+          "texto": "¿Se registra qué se cambió, cuándo y quién lo hizo?",
+          "tipo": "frecuencia",
+          "itil": "Habilitación de cambios",
+          "iso": "8.9, 8.32",
+          "recomendacion": "Lleve una bitácora sencilla de cambios con la fecha, el equipo, el cambio y quién lo hizo."
+        }
+      ]
+    },
+    {
+      "id": "BAI09",
+      "nombre": "Gestionar los Activos",
+      "tema": "Inventario y activos",
+      "descripcion": "Evalúa si los equipos y programas están inventariados y controlados desde su compra hasta su retiro.",
+      "preguntas": [
+        {
+          "id": "BAI09.01",
+          "practica": "BAI09.01 Identificar y registrar los activos actuales",
+          "texto": "¿Existe un inventario que registre cada equipo y componente con su número de serie, ubicación, responsable y fecha de compra?",
+          "tipo": "existencia",
+          "itil": "Gestión de activos de TI",
+          "iso": "5.9",
+          "recomendacion": "Complete el inventario con cada componente por separado, su número de serie, ubicación, responsable y fecha de compra, incluidas las impresoras."
+        },
+        {
+          "id": "BAI09.02",
+          "practica": "BAI09.02 Gestionar los activos críticos",
+          "texto": "¿Están identificados los equipos más importantes (router, computadora de la Dirección) y se protegen de forma especial?",
+          "tipo": "grado",
+          "itil": "Gestión de activos de TI",
+          "iso": "5.9, 7.8",
+          "recomendacion": "Identifique los equipos críticos y protéjalos con UPS, ubicación segura y respaldo de su información."
+        },
+        {
+          "id": "BAI09.03",
+          "practica": "BAI09.03 Gestionar el ciclo de vida de los activos",
+          "texto": "¿Se lleva registro del mantenimiento de los equipos y existe un procedimiento para darlos de baja?",
+          "tipo": "grado",
+          "itil": "Gestión de activos de TI",
+          "iso": "7.13, 7.14",
+          "recomendacion": "Registre cada mantenimiento y defina cómo se da de baja un equipo, borrando antes su información."
+        },
+        {
+          "id": "BAI09.05",
+          "practica": "BAI09.05 Gestionar las licencias",
+          "texto": "¿Existe un inventario de los programas instalados y de sus licencias?",
+          "tipo": "existencia",
+          "itil": "Gestión de activos de TI",
+          "iso": "5.9, 5.32",
+          "recomendacion": "Cree un inventario de software con el programa, la versión, la licencia y los equipos donde está instalado."
+        }
+      ]
+    },
+    {
+      "id": "DSS01",
+      "nombre": "Gestionar las Operaciones",
+      "tema": "Operación de la infraestructura",
+      "descripcion": "Evalúa si los equipos se operan con procedimientos definidos y si están protegidos del entorno (electricidad, calor, acceso).",
+      "preguntas": [
+        {
+          "id": "DSS01.01",
+          "practica": "DSS01.01 Ejecutar los procedimientos operativos",
+          "texto": "¿Existen procedimientos escritos para operar y dar mantenimiento a los equipos, y se aplican?",
+          "tipo": "grado",
+          "itil": "Gestión de infraestructura y plataformas",
+          "iso": "5.37",
+          "recomendacion": "Escriba procedimientos breves de operación y mantenimiento (por ejemplo, con base en el manual del laboratorio) y aplíquelos."
+        },
+        {
+          "id": "DSS01.04",
+          "practica": "DSS01.04 Gestionar el entorno",
+          "texto": "¿Los equipos están protegidos con UPS o reguladores, buena ventilación y una instalación eléctrica adecuada?",
+          "tipo": "grado",
+          "itil": "Gestión de infraestructura y plataformas",
+          "iso": "7.5, 7.11",
+          "recomendacion": "Proteja los equipos con UPS o reguladores, mantenga la ventilación y revise la instalación eléctrica."
+        },
+        {
+          "id": "DSS01.05",
+          "practica": "DSS01.05 Gestionar las instalaciones",
+          "texto": "¿El laboratorio y las oficinas con equipos tienen cerradura y control de quién tiene las llaves?",
+          "tipo": "grado",
+          "itil": "Gestión de infraestructura y plataformas",
+          "iso": "7.1, 7.2",
+          "recomendacion": "Instale cerraduras y controle quién tiene las llaves del laboratorio y de las oficinas."
+        }
+      ]
+    },
+    {
+      "id": "DSS02",
+      "nombre": "Gestionar las Peticiones y los Incidentes del Servicio",
+      "tema": "Soporte técnico",
+      "descripcion": "Evalúa cómo se reportan, registran, atienden y cierran las fallas y solicitudes de tecnología.",
+      "preguntas": [
+        {
+          "id": "DSS02.01",
+          "practica": "DSS02.01 Definir esquemas de clasificación de incidentes y peticiones",
+          "texto": "¿Las fallas se clasifican por tipo (equipo, red, programa, acceso) y por prioridad?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de incidentes",
+          "iso": "5.25",
+          "recomendacion": "Defina tipos de falla y tres niveles de prioridad (alta, media, baja) según cuánto afectan las clases."
+        },
+        {
+          "id": "DSS02.02",
+          "practica": "DSS02.02 Registrar, clasificar y priorizar peticiones e incidentes",
+          "texto": "¿Las fallas se reportan por un solo canal y quedan registradas con fecha, usuario y descripción?",
+          "tipo": "frecuencia",
+          "itil": "Centro de servicio",
+          "iso": "5.24, 6.8",
+          "recomendacion": "Defina un solo canal para reportar fallas y lleve un registro con la fecha, quién reportó, la falla y la prioridad."
+        },
+        {
+          "id": "DSS02.03",
+          "practica": "DSS02.03 Verificar, aprobar y atender las peticiones de servicio",
+          "texto": "¿Las solicitudes comunes (instalar un programa, crear una cuenta) se atienden con un procedimiento y con la autorización de una persona definida?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de solicitudes de servicio",
+          "iso": "5.18, 8.19",
+          "recomendacion": "Defina quién autoriza y quién atiende las solicitudes de instalación y de cuentas."
+        },
+        {
+          "id": "DSS02.04",
+          "practica": "DSS02.04 Investigar, diagnosticar y asignar incidentes",
+          "texto": "¿Las fallas se diagnostican y, si no se pueden resolver, se escalan a alguien con más conocimiento o autoridad?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de incidentes",
+          "iso": "5.26",
+          "recomendacion": "Defina a quién se escalan las fallas que el encargado no puede resolver (Dirección o proveedor)."
+        },
+        {
+          "id": "DSS02.05",
+          "practica": "DSS02.05 Resolver y recuperarse de incidentes",
+          "texto": "¿Las fallas se resuelven dentro de tiempos acordados según su prioridad?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de niveles de servicio",
+          "iso": "5.26",
+          "recomendacion": "Acuerde tiempos de respuesta según la prioridad, por ejemplo el mismo día para fallas de prioridad alta."
+        },
+        {
+          "id": "DSS02.06",
+          "practica": "DSS02.06 Cerrar peticiones e incidentes",
+          "texto": "¿Una falla se da por cerrada solo después de confirmar con el usuario que quedó resuelta?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de incidentes",
+          "iso": "5.26",
+          "recomendacion": "Confirme con el usuario que la falla quedó resuelta y anótelo en el registro."
+        },
+        {
+          "id": "DSS02.07",
+          "practica": "DSS02.07 Seguir el estado y emitir informes",
+          "texto": "¿Se informa periódicamente a la Dirección cuántas fallas hubo y cuánto tardaron en resolverse?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de niveles de servicio",
+          "iso": "5.27",
+          "recomendacion": "Entregue a la Dirección un resumen mensual de las fallas atendidas y los tiempos de resolución."
+        }
+      ]
+    },
+    {
+      "id": "DSS03",
+      "nombre": "Gestionar los Problemas",
+      "tema": "Fallas repetidas",
+      "descripcion": "Evalúa si se buscan las causas de las fallas que se repiten para evitar que vuelvan a ocurrir.",
+      "preguntas": [
+        {
+          "id": "DSS03.01",
+          "practica": "DSS03.01 Identificar y clasificar problemas",
+          "texto": "¿Se identifican las fallas que se repiten a partir del registro de fallas?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de problemas",
+          "iso": "5.27",
+          "recomendacion": "Revise cada mes el registro de fallas para identificar las que se repiten."
+        },
+        {
+          "id": "DSS03.02",
+          "practica": "DSS03.02 Investigar y diagnosticar problemas",
+          "texto": "¿Cuando una falla se repite, se busca su causa de fondo?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de problemas",
+          "iso": "5.27",
+          "recomendacion": "Cuando una falla se repita, investigue su causa (equipo, red, configuración, uso) y corríjala."
+        },
+        {
+          "id": "DSS03.05",
+          "practica": "DSS03.05 Realizar una gestión proactiva de problemas",
+          "texto": "¿Se analizan las tendencias de fallas para prevenirlas antes de que ocurran?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de problemas",
+          "iso": "5.27",
+          "recomendacion": "Analice las tendencias del registro de fallas cada trimestre y tome medidas preventivas."
+        }
+      ]
+    },
+    {
+      "id": "DSS04",
+      "nombre": "Gestionar la Continuidad",
+      "tema": "Respaldos y continuidad",
+      "descripcion": "Evalúa si la escuela puede recuperar su información y seguir operando si falla un equipo, un sistema o el internet.",
+      "preguntas": [
+        {
+          "id": "DSS04.01",
+          "practica": "DSS04.01 Definir la política, objetivos y alcance de la continuidad",
+          "texto": "¿Está definido qué servicios e información deben mantenerse o recuperarse si algo falla?",
+          "tipo": "grado",
+          "itil": "Gestión de la continuidad del servicio",
+          "iso": "5.29, 5.30",
+          "recomendacion": "Defina qué información y servicios son indispensables (por ejemplo, el cierre de notas y los archivos de la Dirección)."
+        },
+        {
+          "id": "DSS04.02",
+          "practica": "DSS04.02 Mantener una estrategia de continuidad",
+          "texto": "¿Está decidido cómo se recuperarían los servicios y la información ante una falla?",
+          "tipo": "grado",
+          "itil": "Gestión de la continuidad del servicio",
+          "iso": "5.30",
+          "recomendacion": "Decida cómo se recuperaría cada servicio indispensable: equipo de reemplazo, respaldo en la nube o en disco externo."
+        },
+        {
+          "id": "DSS04.03",
+          "practica": "DSS04.03 Desarrollar e implementar una respuesta a la continuidad",
+          "texto": "¿Existe un plan escrito con los pasos y los responsables para actuar ante una falla grave?",
+          "tipo": "existencia",
+          "itil": "Gestión de la continuidad del servicio",
+          "iso": "5.29, 5.30",
+          "recomendacion": "Escriba un plan breve con los pasos, responsables y contactos para actuar ante una falla grave."
+        },
+        {
+          "id": "DSS04.04",
+          "practica": "DSS04.04 Ejercitar, probar y revisar el plan de continuidad",
+          "texto": "¿Se prueba que el plan de continuidad funciona?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de la continuidad del servicio",
+          "iso": "5.30",
+          "recomendacion": "Pruebe el plan una vez al año, por ejemplo recuperando archivos desde el respaldo."
+        },
+        {
+          "id": "DSS04.07",
+          "practica": "DSS04.07 Gestionar las copias de respaldo",
+          "texto": "¿Se hacen copias de respaldo de la información importante y se comprueba que se pueden recuperar?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de la continuidad del servicio",
+          "iso": "8.13",
+          "recomendacion": "Respalde cada semana la información importante en una nube con cuenta institucional y en un disco externo, y pruebe la recuperación cada trimestre."
+        }
+      ]
+    },
+    {
+      "id": "DSS05",
+      "nombre": "Gestionar los Servicios de Seguridad",
+      "tema": "Seguridad (práctica)",
+      "descripcion": "Evalúa las medidas de seguridad en la práctica: antivirus, redes, computadoras, cuentas, acceso físico y protección de la información.",
+      "preguntas": [
+        {
+          "id": "DSS05.01",
+          "practica": "DSS05.01 Proteger contra software malicioso",
+          "texto": "¿Las computadoras tienen antivirus actualizado y control del uso de memorias USB?",
+          "tipo": "cobertura",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "8.7, 7.10",
+          "recomendacion": "Mantenga actualizado el antivirus en todas las computadoras y active el análisis automático de memorias USB."
+        },
+        {
+          "id": "DSS05.02",
+          "practica": "DSS05.02 Gestionar la seguridad de la red y las conexiones",
+          "texto": "¿Las redes Wi-Fi tienen contraseña, esta se cambia periódicamente y se revisó la configuración de los routers?",
+          "tipo": "grado",
+          "itil": "Gestión de infraestructura y plataformas",
+          "iso": "8.20, 8.21, 5.17",
+          "recomendacion": "Ponga contraseña a todas las redes, cámbielas periódicamente, compártalas solo con quien las necesite y cambie la contraseña de administración de los routers."
+        },
+        {
+          "id": "DSS05.03",
+          "practica": "DSS05.03 Gestionar la seguridad de los puestos de usuario final",
+          "texto": "¿Las computadoras tienen las actualizaciones al día y una configuración segura?",
+          "tipo": "cobertura",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "8.1, 8.8, 8.9",
+          "recomendacion": "Active las actualizaciones automáticas y revise que las computadoras no usen la configuración por defecto sin protección."
+        },
+        {
+          "id": "DSS05.04",
+          "practica": "DSS05.04 Gestionar la identidad del usuario y el acceso lógico",
+          "texto": "¿Cada usuario tiene su propia cuenta con contraseña y solo el encargado usa cuentas de administrador?",
+          "tipo": "cobertura",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "5.15–5.18, 8.2, 8.5",
+          "recomendacion": "Cree cuentas con contraseña en cada computadora: una de administrador solo para el encargado y una estándar para el uso diario."
+        },
+        {
+          "id": "DSS05.05",
+          "practica": "DSS05.05 Gestionar el acceso físico a los activos de TI",
+          "texto": "¿Se controla quién entra a las áreas donde hay equipos?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de infraestructura y plataformas",
+          "iso": "7.1–7.3",
+          "recomendacion": "Mantenga bajo llave las áreas con equipos y controle quién tiene acceso fuera del horario de clases."
+        },
+        {
+          "id": "DSS05.06",
+          "practica": "DSS05.06 Gestionar documentos sensibles y dispositivos de salida",
+          "texto": "¿La información sensible (expedientes, fotos de alumnos) se protege, y se pide autorización a los padres antes de publicar fotos?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "5.34, 7.7",
+          "recomendacion": "Guarde los expedientes bajo llave y pida autorización escrita a los padres antes de publicar fotos o videos de los alumnos."
+        },
+        {
+          "id": "DSS05.07",
+          "practica": "DSS05.07 Supervisar la infraestructura para detectar eventos de seguridad",
+          "texto": "¿Se revisan los equipos y las redes para detectar actividad sospechosa?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "8.15, 8.16",
+          "recomendacion": "Revise periódicamente las alertas del antivirus y los dispositivos conectados a las redes."
+        }
+      ]
+    },
+    {
+      "id": "DSS06",
+      "nombre": "Gestionar los Controles de los Procesos del Negocio",
+      "tema": "Sistemas y datos",
+      "descripcion": "Evalúa si la información de los procesos de la escuela (notas, matrícula) se procesa de forma completa, exacta y con registro de quién hace cada cambio.",
+      "preguntas": [
+        {
+          "id": "DSS06.02",
+          "practica": "DSS06.02 Controlar el procesamiento de la información",
+          "texto": "¿La información (notas, matrícula) se revisa después de ingresarla y se bloquea al cerrar el periodo?",
+          "tipo": "frecuencia",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "8.11",
+          "recomendacion": "Defina quién revisa la información ingresada y respete los cierres de periodo."
+        },
+        {
+          "id": "DSS06.03",
+          "practica": "DSS06.03 Gestionar roles, responsabilidades, privilegios de acceso y niveles de autorización",
+          "texto": "¿Cada usuario de los sistemas tiene su propia cuenta con solo los permisos que necesita, y se eliminan las cuentas de quienes se retiran?",
+          "tipo": "cobertura",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "5.15, 5.18",
+          "recomendacion": "Revise las cuentas de los sistemas cada año y solicite la baja de las cuentas de quienes se retiran."
+        },
+        {
+          "id": "DSS06.04",
+          "practica": "DSS06.04 Gestionar errores y excepciones",
+          "texto": "¿Existe un procedimiento para corregir información mal ingresada?",
+          "tipo": "existencia",
+          "itil": "Gestión de solicitudes de servicio",
+          "iso": "8.11",
+          "recomendacion": "Defina cómo se corrige un dato mal ingresado y quién lo autoriza."
+        },
+        {
+          "id": "DSS06.05",
+          "practica": "DSS06.05 Asegurar la trazabilidad de los eventos y responsabilidades de información",
+          "texto": "¿Los sistemas donde se guarda la información registran quién modificó cada dato, y la Dirección puede consultarlo?",
+          "tipo": "cobertura",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "8.15",
+          "recomendacion": "Use sistemas que registren los cambios y evite manejar información importante solo en archivos sin registro de cambios."
+        },
+        {
+          "id": "DSS06.06",
+          "practica": "DSS06.06 Asegurar los activos de información",
+          "texto": "¿La información de la escuela está protegida en todos los lugares donde se guarda (papel, computadoras, redes sociales)?",
+          "tipo": "cobertura",
+          "itil": "Gestión de la seguridad de la información",
+          "iso": "5.10, 5.34, 8.13",
+          "recomendacion": "Proteja la información en todos los lugares donde se guarda: bajo llave, con respaldo y sin publicar datos de alumnos sin autorización."
+        }
+      ]
+    }
+  ]
+}

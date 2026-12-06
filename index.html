@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autoevaluación de la gestión de TI para centros educativos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>Autoevaluación de la gestión de TI</h1>
+      <p>Herramienta para centros educativos basada en COBIT, ITIL 4 e ISO/IEC 27001</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Pantalla 0: carga manual de datos.json (solo si el navegador no permite leerlo solo) -->
+    <section id="pantalla-carga" class="pantalla oculto">
+      <div class="tarjeta">
+        <h2>Cargar el contenido de la herramienta</h2>
+        <p id="motivo-carga"></p>
+        <ul id="errores-carga" class="errores oculto"></ul>
+        <label class="selector-archivo">Elegir archivo datos.json
+          <input type="file" id="archivo-datos" accept=".json,application/json">
+        </label>
+        <div class="acciones">
+          <button type="button" id="boton-copia" class="boton oculto">Usar la última versión cargada</button>
+        </div>
+        <p class="nota">Para que el archivo se cargue solo, abra la herramienta desde un servidor local. Las instrucciones están en la documentación.</p>
+      </div>
+    </section>
+
+    <!-- Pantalla 1: inicio -->
+    <section id="pantalla-inicio" class="pantalla oculto">
+      <div class="tarjeta">
+        <h2>Antes de empezar</h2>
+        <p>Esta herramienta evalúa <span id="texto-procesos">13</span> procesos de gestión de tecnología de su centro educativo con el modelo de capacidad de COBIT, que tiene seis niveles (0 a 5). Para cada proceso responderá entre 3 y 7 preguntas sobre lo que se hace actualmente. Si un proceso alcanza completamente un nivel, aparecerán preguntas adicionales para evaluar el siguiente. Al terminar, la herramienta calcula la calificación y el nivel de capacidad de cada proceso, explica qué significan y le da recomendaciones para mejorar.</p>
+        <ul>
+          <li>Responda según lo que <strong>realmente se hace</strong>, no según lo que debería hacerse.</li>
+          <li>Si no conoce la respuesta, elija <strong>"No sé"</strong>. Se cuenta igual que la respuesta más baja, porque no hay evidencia de que se cumpla.</li>
+          <li>El cuestionario básico toma unos 15 minutos. Las preguntas de los niveles superiores solo aparecen cuando corresponde.</li>
+        </ul>
+        <form id="form-datos" class="formulario">
+          <label>Nombre del centro educativo
+            <input type="text" id="campo-centro" required>
+          </label>
+          <label>Persona que responde
+            <input type="text" id="campo-persona">
+          </label>
+          <label>Cargo
+            <input type="text" id="campo-cargo">
+          </label>
+          <label>Fecha
+            <input type="date" id="campo-fecha">
+          </label>
+          <div class="acciones">
+            <button type="submit" class="boton primario">Comenzar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: cuestionario -->
+    <section id="pantalla-cuestionario" class="pantalla oculto">
+      <div class="disposicion">
+        <nav class="lateral" aria-label="Procesos">
+          <div class="progreso-general">
+            <span id="texto-progreso">0 de 0 respondidas</span>
+            <div class="barra"><div id="barra-progreso" class="barra-relleno"></div></div>
+          </div>
+          <ol id="lista-procesos" class="lista-procesos"></ol>
+        </nav>
+        <div class="contenido">
+          <div id="proceso-actual"></div>
+          <div class="acciones navegacion">
+            <button type="button" id="boton-resultados" class="boton exito">Ver resultados</button>
+            <div class="grupo-derecha">
+              <button type="button" id="boton-anterior" class="boton">← Anterior</button>
+              <button type="button" id="boton-siguiente" class="boton primario">Siguiente →</button>
+            </div>
+          </div>
+          <p id="aviso-pendientes" class="aviso oculto"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: resultados -->
+    <section id="pantalla-resultados" class="pantalla oculto">
+      <div class="acciones no-imprimir">
+        <button type="button" id="boton-editar" class="boton">← Volver al cuestionario</button>
+        <button type="button" id="boton-pdf" class="boton primario">Descargar resumen en PDF</button>
+        <button type="button" id="boton-nueva" class="boton peligro">Nueva evaluación</button>
+      </div>
+      <div id="resultados"></div>
+      <div class="tarjeta descarga no-imprimir">
+        <h3>Descargar el resumen</h3>
+        <p>Descargue un PDF con el resumen de la autoevaluación: los datos del centro, el nivel de capacidad de cada proceso y sus recomendaciones principales.</p>
+        <button type="button" id="boton-pdf-final" class="boton primario">Descargar resumen en PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie no-imprimir">
+    <div class="contenedor">
+      <span id="version-datos"></span>
+      Escala de calificación de COBIT: N (0 a 15 %), P (15 a 30 %), L (50 a 85 %), F (85 a 100 %). Niveles de capacidad: 0 Incompleto, 1 Ejecutado, 2 Gestionado, 3 Establecido, 4 Predecible, 5 Optimizado.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
