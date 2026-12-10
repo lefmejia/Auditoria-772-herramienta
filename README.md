@@ -13,6 +13,7 @@ El cuestionario básico tiene 56 preguntas sobre 13 procesos de COBIT. Con las r
 - [Archivos](#archivos)
 - [Cómo ejecutarla](#cómo-ejecutarla)
 - [Cómo publicarla](#cómo-publicarla)
+- [Acceso con usuario y contraseña](#acceso-con-usuario-y-contraseña)
 - [Procesos evaluados](#procesos-evaluados)
 - [Cómo se evalúa](#cómo-se-evalúa)
 - [Estructura de datos.json](#estructura-de-datosjson)
@@ -26,7 +27,7 @@ El cuestionario básico tiene 56 preguntas sobre 13 procesos de COBIT. Con las r
 |---|---|---|
 | `index.html` | Estructura de la página: pantallas de carga de datos, inicio, cuestionario y resultados. | Para cambiar textos fijos, como el título o las instrucciones. |
 | `styles.css` | Apariencia: colores, distribución, versión para celular y formato de impresión. | Para cambiar colores o el diseño. |
-| `app.js` | Lógica: carga y valida `datos.json`, muestra el cuestionario, calcula los resultados y genera el PDF. | Solo si se quiere cambiar cómo funciona la herramienta. |
+| `app.js` | Lógica: pide usuario y contraseña, carga y valida `datos.json`, muestra el cuestionario, calcula los resultados y genera el PDF. | Solo si se quiere cambiar cómo funciona la herramienta. |
 | `datos.json` | Todo el contenido de la evaluación. | Cada vez que se actualicen los procesos, las preguntas o la forma de evaluar. |
 | `iniciar-servidor.bat` / `iniciar-servidor.sh` | Inician un servidor local con Python y abren la herramienta. | Solo para usarla en una computadora; no se publican. |
 
@@ -66,6 +67,28 @@ datos.json
 ```
 
 Los archivos `iniciar-servidor` no son necesarios al publicar, porque el hosting ya funciona como servidor. Para actualizar el contenido basta con reemplazar `datos.json`: la aplicación lo pide sin caché, así que los usuarios ven la versión nueva al recargar.
+
+## Acceso con usuario y contraseña
+
+Al abrir la herramienta se pide usuario y contraseña. La sesión dura mientras la pestaña esté abierta; el botón **Cerrar sesión** del encabezado la termina antes.
+
+Los usuarios autorizados están al inicio de la parte 9 de `app.js`, en la lista `USUARIOS`. De cada contraseña se guarda solo su huella SHA-256, nunca la contraseña:
+
+```js
+const USUARIOS = [
+  { usuario: 'admin', huella: '8bd35b46...' },
+];
+```
+
+Para cambiar una contraseña o agregar un usuario:
+
+1. Abra la herramienta e inicie sesión. Presione **F12** y vaya a la pestaña **Consola**.
+2. Escriba `huellaClave('usuario', 'contraseña nueva')` y presione Enter.
+3. Copie el resultado en `huella` (con el usuario en minúsculas) y guarde `app.js`.
+
+El usuario no distingue mayúsculas; la contraseña sí.
+
+> Este acceso funciona en el navegador, sin servidor. Evita el uso casual de la herramienta, pero quien tenga los archivos puede saltarlo. Tampoco cifra las respuestas, que quedan guardadas en el navegador. Para una protección real, publíquela detrás de un servidor con autenticación.
 
 ## Procesos evaluados
 
@@ -312,7 +335,7 @@ APO10: falta "tema".
 
 ## Funcionamiento del código
 
-`app.js` está dividido en nueve partes, marcadas con comentarios numerados.
+`app.js` está dividido en diez partes, marcadas con comentarios numerados.
 
 | Parte | Contenido |
 |---|---|
@@ -324,7 +347,8 @@ APO10: falta "tema".
 | 6. Resultados | Perfil de capacidad, tabla de niveles, explicación del cálculo y una tarjeta por proceso. |
 | 7. PDF | Generador de PDF propio (clase `DocumentoPDF`), con las fuentes estándar Helvetica y codificación WinAnsi. `construirPDF` arma el resumen y `descargarPDF` lo descarga. |
 | 8. Carga de datos | `cargarDatos` pide `datos.json` con `fetch`; si no puede, se usa la carga manual con `FileReader`. `validarDatos` revisa la estructura y `aplicarDatos` asigna el contenido. |
-| 9. Arranque | Al cargar la página se obtienen los datos y luego se muestran las pantallas. |
+| 9. Acceso | Lista `USUARIOS` con las huellas de las contraseñas, cálculo SHA-256 propio (`sha256` y `huellaClave`, para que funcione también sin https), pantalla de inicio de sesión y botón para cerrarla. La sesión se guarda en `sessionStorage`. |
+| 10. Arranque | Al cargar la página se pide el acceso; después se obtienen los datos y se muestran las pantallas. |
 
 Ciclo que determina el nivel de un proceso:
 
@@ -347,5 +371,6 @@ En `styles.css`, los colores principales están en variables de `:root`; las cla
 - La calificación se obtiene con un promedio. En casos límite puede diferir del criterio de un auditor.
 - Los niveles 4 y 5 se incluyen para cubrir el modelo completo, pero es poco probable que un centro educativo los alcance.
 - Las preguntas de los niveles 2 a 5 son generales para todos los procesos. Una evaluación formal de esos niveles requiere evidencia propia de cada proceso.
+- El inicio de sesión no reemplaza la seguridad de un servidor: impide el uso casual, pero no protege los archivos ni las respuestas guardadas en el navegador.
 - Al abrirla con doble clic, `datos.json` debe elegirse a mano.
 - El resumen en PDF incluye solo las recomendaciones principales de cada proceso; la lista completa está en la pantalla de resultados.
