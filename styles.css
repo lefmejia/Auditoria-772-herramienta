@@ -36,6 +36,17 @@ body {
 .encabezado h1 { margin: 0; font-size: 1.6rem; }
 .encabezado p { margin: 4px 0 0; opacity: .85; }
 .pie { color: var(--texto-suave); font-size: .85rem; padding: 24px 0; text-align: center; }
+.fila-encabezado { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.sesion { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+.boton.salir { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; padding: 6px 12px; }
+.boton.salir:hover:not(:disabled) { background: rgba(255, 255, 255, .15); }
+
+/* Pantalla de acceso */
+.tarjeta.acceso { max-width: 400px; margin: 40px auto; }
+.formulario-acceso { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.formulario-acceso label { display: flex; flex-direction: column; font-weight: 600; font-size: .95rem; gap: 4px; }
+.formulario-acceso input { font: inherit; font-weight: normal; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 6px; }
+.error-login { margin: 0; background: #fdecea; border: 1px solid #f1b0aa; border-radius: 6px; padding: 8px 12px; color: var(--rojo); font-size: .9rem; }
 
 /* Tarjetas */
 .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }

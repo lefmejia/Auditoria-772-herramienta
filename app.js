@@ -1,6 +1,6 @@
 /*
  * app.js
- * Lógica de la herramienta: guarda las respuestas, muestra el cuestionario,
+ * Lógica de la herramienta: pide usuario y contraseña, guarda las respuestas, muestra el cuestionario,
  * calcula la calificación de cada atributo y el nivel de capacidad (0 a 5)
  * de cada proceso, y presenta los resultados.
  * El contenido (escala, valores y tipos de respuesta, explicaciones, niveles y procesos)
@@ -777,7 +777,111 @@ function iniciarCargaManual(continuar) {
 }
 
 // ---------------------------------------------------------------
-// 9. Arranque
+// 9. Acceso con usuario y contraseña
+// ---------------------------------------------------------------
+// Usuarios autorizados (el usuario, en minúsculas). De cada contraseña se guarda
+// solo su huella SHA-256, nunca la contraseña. Para agregar un usuario o cambiar
+// una contraseña: abra la herramienta, presione F12, vaya a la Consola y escriba
+//   huellaClave('usuario', 'contraseña nueva')
+// Copie el resultado en "huella" y guarde este archivo.
+// Este acceso corre en el navegador, sin servidor: impide el uso casual, pero
+// quien tenga los archivos puede saltarlo. No cifra las respuestas guardadas.
+const USUARIOS = [
+  { usuario: 'admin', huella: '8bd35b46b8f5cc2e106a7e0a3a69a0012234bbf13e334806564d1a9782ef81f6' },
+];
+const CLAVE_SESION = 'autoevaluacion-ti-sesion';  // usuario con sesión abierta; se borra al cerrar la pestaña
+
+// SHA-256 de un texto (UTF-8), en hexadecimal. Se calcula aquí y no con crypto.subtle
+// porque el navegador solo ofrece crypto.subtle en https o localhost.
+function sha256(texto) {
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ];
+  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const bytes = new TextEncoder().encode(texto);
+  const total = Math.ceil((bytes.length + 9) / 64) * 64;  // mensaje + 0x80 + 8 bytes de largo, en bloques de 64
+  const mensaje = new Uint8Array(total);
+  mensaje.set(bytes);
+  mensaje[bytes.length] = 0x80;
+  const vista = new DataView(mensaje.buffer);
+  vista.setUint32(total - 8, Math.floor(bytes.length / 0x20000000));  // largo en bits, parte alta
+  vista.setUint32(total - 4, (bytes.length * 8) >>> 0);               // largo en bits, parte baja
+  const rotar = (x, n) => (x >>> n) | (x << (32 - n));
+  const W = new Uint32Array(64);
+  for (let i = 0; i < total; i += 64) {
+    for (let t = 0; t < 16; t++) W[t] = vista.getUint32(i + t * 4);
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotar(W[t - 15], 7) ^ rotar(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+      const s1 = rotar(W[t - 2], 17) ^ rotar(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+      W[t] = W[t - 16] + s0 + W[t - 7] + s1;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const t1 = (h + (rotar(e, 6) ^ rotar(e, 11) ^ rotar(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + W[t]) | 0;
+      const t2 = ((rotar(a, 2) ^ rotar(a, 13) ^ rotar(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, j) => { H[j] = (H[j] + v) | 0; });
+  }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+// Huella de una contraseña. Incluye el usuario, así dos usuarios con la misma contraseña tienen huellas distintas.
+function huellaClave(usuario, clave) {
+  return sha256(`autoevaluacion-ti|${usuario.trim().toLowerCase()}|${clave}`);
+}
+
+// Usuario con sesión abierta en esta pestaña, si sigue en la lista de usuarios autorizados.
+function usuarioEnSesion() {
+  let usuario = null;
+  try { usuario = sessionStorage.getItem(CLAVE_SESION); } catch (e) { /* sin sesión guardada */ }
+  return USUARIOS.some(u => u.usuario === usuario) ? usuario : null;
+}
+
+function mostrarSesion(usuario) {
+  $('sesion-usuario').textContent = usuario;
+  $('sesion').classList.remove('oculto');
+}
+
+// Pide usuario y contraseña antes de cargar la herramienta. continuar() se llama al entrar.
+function iniciarAcceso(continuar) {
+  $('boton-salir').addEventListener('click', () => {
+    try { sessionStorage.removeItem(CLAVE_SESION); } catch (e) { /* nada que borrar */ }
+    location.reload();
+  });
+
+  const usuario = usuarioEnSesion();
+  if (usuario) { mostrarSesion(usuario); continuar(); return; }
+
+  $('pantalla-login').classList.remove('oculto');
+  $('campo-usuario').focus();
+  $('form-login').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const nombre = $('campo-usuario').value.trim().toLowerCase();
+    const huella = huellaClave(nombre, $('campo-clave').value);
+    const autorizado = USUARIOS.find(u => u.usuario === nombre && u.huella === huella);
+    if (!autorizado) {
+      $('error-login').classList.remove('oculto');
+      $('campo-clave').value = '';
+      $('campo-clave').focus();
+      return;
+    }
+    try { sessionStorage.setItem(CLAVE_SESION, autorizado.usuario); } catch (e) { /* la sesión dura hasta recargar */ }
+    $('pantalla-login').classList.add('oculto');
+    mostrarSesion(autorizado.usuario);
+    continuar();
+  });
+}
+
+// ---------------------------------------------------------------
+// 10. Arranque
 // ---------------------------------------------------------------
 function arrancar() {
   cargar();
@@ -790,7 +894,10 @@ function arrancar() {
   else mostrarPantalla('inicio');
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  iniciarCargaManual(arrancar);
-  if (await cargarDatos()) arrancar();
+// Primero se pide el acceso; después se cargan los datos y se muestran las pantallas.
+document.addEventListener('DOMContentLoaded', () => {
+  iniciarAcceso(async () => {
+    iniciarCargaManual(arrancar);
+    if (await cargarDatos()) arrancar();
+  });
 });
