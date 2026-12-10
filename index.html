@@ -8,13 +8,37 @@
 </head>
 <body>
   <header class="encabezado">
-    <div class="contenedor">
-      <h1>Autoevaluación de la gestión de TI</h1>
-      <p>Herramienta para centros educativos basada en COBIT, ITIL 4 e ISO/IEC 27001</p>
+    <div class="contenedor fila-encabezado">
+      <div>
+        <h1>Autoevaluación de la gestión de TI</h1>
+        <p>Herramienta para centros educativos basada en COBIT, ITIL 4 e ISO/IEC 27001</p>
+      </div>
+      <div id="sesion" class="sesion oculto">
+        <span id="sesion-usuario"></span>
+        <button type="button" id="boton-salir" class="boton salir">Cerrar sesión</button>
+      </div>
     </div>
   </header>
 
   <main class="contenedor">
+    <!-- Pantalla de acceso: se muestra antes que todo lo demás -->
+    <section id="pantalla-login" class="pantalla oculto">
+      <div class="tarjeta acceso">
+        <h2>Iniciar sesión</h2>
+        <p>Ingrese su usuario y contraseña para usar la herramienta.</p>
+        <form id="form-login" class="formulario-acceso">
+          <label>Usuario
+            <input type="text" id="campo-usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <label>Contraseña
+            <input type="password" id="campo-clave" autocomplete="current-password" required>
+          </label>
+          <p id="error-login" class="error-login oculto" role="alert">Usuario o contraseña incorrectos.</p>
+          <button type="submit" class="boton primario">Entrar</button>
+        </form>
+      </div>
+    </section>
+
     <!-- Pantalla 0: carga manual de datos.json (solo si el navegador no permite leerlo solo) -->
     <section id="pantalla-carga" class="pantalla oculto">
       <div class="tarjeta">
